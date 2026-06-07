@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vishal Bhat — Software Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0a;
+    --bg2: #111111;
+    --bg3: #181818;
+    --card: #141414;
+    --border: rgba(255,255,255,0.08);
+    --border-hover: rgba(255,255,255,0.18);
+    --text: #f0ede8;
+    --text-muted: #888880;
+    --text-dim: #555550;
+    --accent: #e8d5a3;
+    --accent2: #c4a97d;
+    --green: #4ade80;
+    --orange: #fb923c;
+    --blue: #60a5fa;
+    --mono: 'JetBrains Mono', monospace;
+    --serif: 'Instrument Serif', serif;
+    --sans: 'Syne', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 3rem;
+    border-bottom: 1px solid var(--border);
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-muted);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  .nav-cta {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    border: 1px solid var(--accent2);
+    padding: 0.4rem 1rem;
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    border-radius: 2px;
+  }
+
+  .nav-cta:hover { background: rgba(196,169,125,0.1); }
+
+  /* SECTIONS */
+  section {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* HERO */
+  #hero {
+    min-height: 80vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    padding-top: 80px;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5rem 3rem 5rem 3rem;
+    border-right: 1px solid var(--border);
+  }
+
+  .hero-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--green);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 20px;
+    height: 1px;
+    background: var(--green);
+  }
+
+  .hero-name {
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.25rem;
+  }
+
+  .hero-name span {
+    color: var(--accent);
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .hero-title {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+    letter-spacing: 0.05em;
+  }
+
+  .hero-desc {
+    font-size: 15px;
+    color: var(--text-muted);
+    max-width: 420px;
+    line-height: 1.8;
+    margin-bottom: 3rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #0a0a0a;
+    padding: 0.75rem 1.75rem;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-radius: 2px;
+  }
+
+  .btn-primary:hover { background: var(--accent2); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--text-muted);
+    padding: 0.75rem 1.75rem;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--border-hover);
+    cursor: pointer;
+    transition: all 0.2s;
+    border-radius: 2px;
+  }
+
+  .btn-secondary:hover { color: var(--text); border-color: var(--border-hover); }
+
+  .hero-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 5rem 3rem;
+    position: relative;
+  }
+
+  .hero-photo-wrap {
+    position: relative;
+    width: 440px;
+    height: 620px;
+  }
+
+  .hero-photo-wrap::before {
+    content: '';
+    position: absolute;
+    inset: 0px;
+    border: 1px solid var(--accent2);
+    transform: translate(0px, 0px);
+    border-radius: 4px;
+  }
+
+  .hero-photo {
+    width: 100%;
+    height: 100%;
+    object-position: top center;
+    filter: grayscale(20%) contrast(1.05);
+    border-radius: 4px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 2rem;
+    width: 340px;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .stat {
+    background: var(--card);
+    padding: 1rem;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--accent);
+    display: block;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 0.25rem;
+    display: block;
+  }
+
+  /* SCROLLING TICKER */
+  .ticker {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+    padding: 0.75rem 0;
+    background: var(--bg2);
+    position: relative;
+    z-index: 1;
+  }
+
+  .ticker-track {
+    display: flex;
+    white-space: nowrap;
+    animation: ticker 30s linear infinite;
+  }
+
+  .ticker-item {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0 2rem;
+  }
+
+  .ticker-item span {
+    color: var(--accent);
+    margin-right: 1rem;
+  }
+
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ABOUT */
+  #about {
+    padding: 6rem 3rem;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 4rem;
+    border-bottom: 1px solid var(--border);
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    height: fit-content;
+    align-self: start;
+    margin-top: 0.5rem;
+  }
+
+  .about-content h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    line-height: 1.1;
+  }
+
+  .about-content h2 em {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 400;
+  }
+
+  .about-content p {
+    color: var(--text-muted);
+    line-height: 1.9;
+    margin-bottom: 1rem;
+    font-size: 15px;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 2.5rem;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .skill-cat {
+    background: var(--card);
+    padding: 1rem 1.25rem;
+  }
+
+  .skill-cat-name {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--accent2);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .skill-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-muted);
+    padding: 2px 6px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+  }
+
+  /* EXPERIENCE */
+  #experience {
+    padding: 6rem 3rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+  }
+
+  .section-header h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .section-num {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+
+  .exp-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .exp-item {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    background: var(--card);
+    transition: background 0.2s;
+  }
+
+  .exp-item:hover { background: var(--bg3); }
+
+  .exp-meta {
+    padding: 1.75rem;
+    border-right: 1px solid var(--border);
+  }
+
+  .exp-role {
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 0.25rem;
+  }
+
+  .exp-company {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+
+  .exp-period {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 0.05em;
+  }
+
+  .exp-body {
+    padding: 1.75rem;
+  }
+
+  .exp-body ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .exp-body li {
+    font-size: 13px;
+    color: var(--text-muted);
+    padding-left: 1rem;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .exp-body li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--text-dim);
+    font-size: 11px;
+  }
+
+  .exp-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 1rem;
+  }
+
+  .exp-tag {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--accent2);
+    background: rgba(196,169,125,0.08);
+    padding: 2px 8px;
+    border-radius: 2px;
+    letter-spacing: 0.08em;
+  }
+
+  /* PROJECTS */
+  #projects {
+    padding: 6rem 3rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .project-card {
+    background: var(--card);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    transition: background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-card:hover { background: var(--bg3); }
+
+  .project-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .project-card:hover::after { opacity: 1; }
+
+  .project-badge {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    margin-bottom: 1rem;
+    width: fit-content;
+  }
+
+  .badge-research {
+    background: rgba(96,165,250,0.12);
+    color: var(--blue);
+    border: 1px solid rgba(96,165,250,0.2);
+  }
+
+  .badge-fullstack {
+    background: rgba(74,222,128,0.1);
+    color: var(--green);
+    border: 1px solid rgba(74,222,128,0.2);
+  }
+
+  .badge-backend {
+    background: rgba(251,146,60,0.1);
+    color: var(--orange);
+    border: 1px solid rgba(251,146,60,0.2);
+  }
+
+  .badge-game {
+    background: rgba(232,213,163,0.1);
+    color: var(--accent);
+    border: 1px solid rgba(232,213,163,0.2);
+  }
+
+  .project-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.75rem;
+  }
+
+  .project-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.75;
+    margin-bottom: 1.5rem;
+    flex: 1;
+  }
+
+  .project-img {
+    width: 100%;
+    border-radius: 4px;
+    margin-bottom: 1.25rem;
+    border: 1px solid var(--border);
+    object-fit: cover;
+    max-height: 200px;
+  }
+
+  .project-img-placeholder {
+    width: 100%;
+    height: 160px;
+    border-radius: 4px;
+    margin-bottom: 1.25rem;
+    border: 1px solid var(--border);
+    background: var(--bg2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .project-img-placeholder span {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.08em;
+  }
+
+  .project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 1.25rem;
+  }
+
+  .stack-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-dim);
+    padding: 2px 7px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+  }
+
+  .project-links {
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .project-link {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--border-hover);
+    border-radius: 2px;
+    transition: all 0.2s;
+    letter-spacing: 0.05em;
+  }
+
+  .project-link:hover { color: var(--text); border-color: var(--accent2); }
+
+  .project-link-primary {
+    color: var(--accent);
+    border-color: rgba(196,169,125,0.4);
+  }
+
+  .project-link-primary:hover { background: rgba(196,169,125,0.1); }
+
+  /* RESEARCH */
+  #research {
+    padding: 6rem 3rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .research-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+  }
+
+  .research-body {
+    padding: 2.5rem;
+    border-right: 1px solid var(--border);
+  }
+
+  .research-conf {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--blue);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    background: rgba(96,165,250,0.08);
+    border: 1px solid rgba(96,165,250,0.2);
+    padding: 3px 8px;
+    width: fit-content;
+    border-radius: 2px;
+  }
+
+  .research-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    margin-bottom: 0.75rem;
+  }
+
+  .research-authors {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-bottom: 1.5rem;
+  }
+
+  .research-abstract {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+  }
+
+  .research-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+  }
+
+  .r-metric {
+    background: var(--bg2);
+    padding: 0.75rem 1rem;
+    text-align: center;
+  }
+
+  .r-metric-num {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--accent);
+    display: block;
+    font-family: var(--mono);
+  }
+
+  .r-metric-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .research-poster {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .poster-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .poster-img {
+    width: 100%;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    flex: 1;
+  }
+
+  /* CONTACT / FOOTER */
+  #contact {
+    padding: 8rem 3rem 6rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .contact-left h2 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-left h2 em {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 400;
+  }
+
+  .contact-left p {
+    color: var(--text-muted);
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .contact-link-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.25rem;
+    background: var(--card);
+    text-decoration: none;
+    color: var(--text-muted);
+    transition: all 0.2s;
+    font-size: 14px;
+  }
+
+  .contact-link-item:hover { background: var(--bg3); color: var(--text); }
+
+  .contact-link-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .contact-right {
+    padding-top: 1rem;
+  }
+
+  .edu-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .edu-deg {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+
+  .edu-school {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+
+  .edu-detail {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 1.5rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  footer p {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.05em;
+  }
+
+  /* ANIMATIONS */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* CURSOR DOT */
+  .cursor {
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s;
+    mix-blend-mode: difference;
+  }
+
+  /* MOBILE */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    #hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 3rem 1.5rem; }
+    #about { grid-template-columns: 1fr; padding: 4rem 1.5rem; }
+    .section-label { writing-mode: horizontal-tb; transform: none; }
+    #experience, #projects, #research, #contact { padding: 4rem 1.5rem; }
+    .exp-item { grid-template-columns: 1fr; }
+    .exp-meta { border-right: none; border-bottom: 1px solid var(--border); }
+    .research-card { grid-template-columns: 1fr; }
+    .research-body { border-right: none; border-bottom: 1px solid var(--border); }
+    #contact { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<nav>
+  <div class="nav-logo">VB — Portfolio</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:vbhat033@uottawa.ca" class="nav-cta">Hire me</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Available for opportunities</div>
+    <h1 class="hero-name">
+      Vishal<br><span>Bhat</span>
+    </h1>
+    <p class="hero-title">Software Engineer · ML Researcher · Builder</p>
+    <p class="hero-desc">
+      CS Honours student at the University of Ottawa. I build things that push from simulation to reality — from published RL research on physical robots to immersive 3D e-commerce and government-grade APIs.
+    </p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn-primary">View my work</a>
+      <a href="https://github.com/Vishal-Bhat-1" target="_blank" class="btn-secondary">GitHub ↗</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-photo-wrap">
+      <img
+        src="https://raw.githubusercontent.com/Vishal-Bhat-1/Vishal-Bhat-1/main/photo.jpg"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'"
+        class="hero-photo"
+        alt="Vishal Bhat"
+      >
+      <!-- Fallback when photo isn't on GitHub yet -->
+      <div style="display:none; width:100%; height:100%; background:var(--bg3); border-radius:4px; align-items:center; justify-content:center; flex-direction:column; gap:0rem; border:1px solid var(--border);">
+        <!-- <p style="font-family:var(--mono);font-size:11px;color:var(--text-dim);letter-spacing:0.08em;">[ Add photo to GitHub ]</p> -->
+        <p style="font-family:var(--mono);font-size:11px;color:var(--text-dim);letter-spacing:0.08em;"><img src="Assets/Portrait.jpg" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'"class="hero-photo" alt="Vishal Bhat"> </p>
+      </div>
+    </div>
+   
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track" id="ticker">
+    <span class="ticker-item"><span>✦</span> Python</span>
+    <span class="ticker-item"><span>✦</span> PyTorch</span>
+    <span class="ticker-item"><span>✦</span> Reinforcement Learning</span>
+    <span class="ticker-item"><span>✦</span> C# / .NET</span>
+    <span class="ticker-item"><span>✦</span> React</span>
+    <span class="ticker-item"><span>✦</span> Docker</span>
+    <span class="ticker-item"><span>✦</span> ROS</span>
+    <span class="ticker-item"><span>✦</span> MuJoCo</span>
+    <span class="ticker-item"><span>✦</span> TypeScript</span>
+    <span class="ticker-item"><span>✦</span> Three.js</span>
+    <span class="ticker-item"><span>✦</span> SQL</span>
+    <span class="ticker-item"><span>✦</span> Golang</span>
+    <span class="ticker-item"><span>✦</span> Azure DevOps</span>
+    <span class="ticker-item"><span>✦</span> REST APIs</span>
+    <span class="ticker-item"><span>✦</span> Python</span>
+    <span class="ticker-item"><span>✦</span> PyTorch</span>
+    <span class="ticker-item"><span>✦</span> Reinforcement Learning</span>
+    <span class="ticker-item"><span>✦</span> C# / .NET</span>
+    <span class="ticker-item"><span>✦</span> React</span>
+    <span class="ticker-item"><span>✦</span> Docker</span>
+    <span class="ticker-item"><span>✦</span> ROS</span>
+    <span class="ticker-item"><span>✦</span> MuJoCo</span>
+    <span class="ticker-item"><span>✦</span> TypeScript</span>
+    <span class="ticker-item"><span>✦</span> Three.js</span>
+    <span class="ticker-item"><span>✦</span> SQL</span>
+    <span class="ticker-item"><span>✦</span> Golang</span>
+    <span class="ticker-item"><span>✦</span> Azure DevOps</span>
+    <span class="ticker-item"><span>✦</span> REST APIs</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+ 
+<section id="about">
+    
+  <div class="section-label" >   About </div>
+
+  <div class="about-content fade-up">
+    <h2>Builder. Researcher.<br><em>Sim-to-real.</em></h2>
+    <p>I'm a final-year CS Honours student at the University of Ottawa with a Dean's Honour List standing and hands-on experience spanning robotics ML research, government backend systems, and 3D e-commerce. I build things that ship — from policy networks that transfer zero-shot to physical arms, to APIs serving hundreds of federal users.</p>
+    <p>My work spans the full stack: research-grade Python/PyTorch pipelines, production C#/.NET APIs, real-time WebGL experiences, and CI/CD infrastructure. I care about clean architecture, measurable outcomes, and shipping code that survives contact with the real world.</p>
+
+    <div class="skills-grid">
+      <div class="skill-cat">
+        <div class="skill-cat-name">Languages</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span><span class="skill-tag">C#</span><span class="skill-tag">Java</span><span class="skill-tag">JavaScript</span><span class="skill-tag">TypeScript</span><span class="skill-tag">SQL</span><span class="skill-tag">Go</span><span class="skill-tag">C++</span><span class="skill-tag">R</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <div class="skill-cat-name">Frameworks</div>
+        <div class="skill-tags">
+          <span class="skill-tag">React</span><span class="skill-tag">ASP.NET</span><span class="skill-tag">Blazor</span><span class="skill-tag">Django</span><span class="skill-tag">Express</span><span class="skill-tag">PyTorch</span><span class="skill-tag">Gymnasium</span><span class="skill-tag">Flask</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <div class="skill-cat-name">Robotics / ML</div>
+        <div class="skill-tags">
+          <span class="skill-tag">ROS</span><span class="skill-tag">MuJoCo</span><span class="skill-tag">PPO</span><span class="skill-tag">RL</span><span class="skill-tag">Sim-to-real</span><span class="skill-tag">NumPy</span><span class="skill-tag">Pandas</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <div class="skill-cat-name">Tools</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Docker</span><span class="skill-tag">Azure DevOps</span><span class="skill-tag">Git</span><span class="skill-tag">Firebase</span><span class="skill-tag">MongoDB</span><span class="skill-tag">GraphQL</span><span class="skill-tag">Cypress</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <img
+        src="Assets\Portrait2.jpg"
+        class="poster-img"
+        alt="Conference poster"
+        style="background:var(--bg3);min-height:200px;display:flex;align-items:center;justify-content:left"
+    >
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header fade-up">
+    <span class="section-num">02</span>
+    <h2>Experience</h2>
+  </div>
+
+  <div class="exp-grid">
+    <div class="exp-item fade-up">
+      <div class="exp-meta">
+        <div class="exp-role">Software Engineer Co-op</div>
+        <div class="exp-company">Environment &amp; Climate Change Canada</div>
+        <div class="exp-period">Jan 2025 – Apr 2025</div>
+      </div>
+      <div class="exp-body">
+        <ul>
+          <li>Led migration of an internal Java tool used by 100+ users to C#/.NET, reducing licensing costs</li>
+          <li>Optimized REST APIs with EF Core &amp; LINQ — cut response times from 2s → 0.5s</li>
+          <li>Containerized services with Docker; deployed to cloud with Azure DevOps CI/CD pipelines</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">C# .NET</span><span class="exp-tag">Docker</span><span class="exp-tag">Azure DevOps</span><span class="exp-tag">EF Core</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item fade-up">
+      <div class="exp-meta">
+        <div class="exp-role">Security &amp; Frontend Dev Co-op</div>
+        <div class="exp-company">Environment &amp; Climate Change Canada</div>
+        <div class="exp-period">Sep 2024 – Dec 2024</div>
+      </div>
+      <div class="exp-body">
+        <ul>
+          <li>Resolved 100+ mission-critical Fortify vulnerabilities &amp; 30+ UI bugs; boosted code coverage by 20%</li>
+          <li>Built Security Audit Logging tool; integrated ICAP antivirus into the file upload pipeline</li>
+          <li>Converted legacy Java apps to Blazor web modules — 15% retention lift for 500+ annual users</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">Blazor</span><span class="exp-tag">MSTest</span><span class="exp-tag">Fortify</span><span class="exp-tag">xUnit</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item fade-up">
+      <div class="exp-meta">
+        <div class="exp-role">Backend Developer Co-op</div>
+        <div class="exp-company">Environment &amp; Climate Change Canada</div>
+        <div class="exp-period">Jan 2024 – Apr 2024</div>
+      </div>
+      <div class="exp-body">
+        <ul>
+          <li>Refined NPRI DB schema &amp; queries with SQL/VBA — 25% query performance improvement</li>
+          <li>Designed REST APIs for automated extraction of emissions &amp; facility data</li>
+          <li>Automated historical dataset insertion into NoSQL databases, reducing manual effort</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">SQL</span><span class="exp-tag">VBA</span><span class="exp-tag">REST API</span><span class="exp-tag">NoSQL</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item fade-up">
+      <div class="exp-meta">
+        <div class="exp-role">Freelance Full-Stack Dev</div>
+        <div class="exp-company">GalilArt — Shopify</div>
+        <div class="exp-period">Jan 2025 – Present</div>
+      </div>
+      <div class="exp-body">
+        <ul>
+          <li>Built immersive 3D castle art showroom with first-person WebGL navigation &amp; 72+ paintings across 3 gallery wings</li>
+          <li>Engineered 7,500+ SKU catalog with GraphQL bulk import pipelines &amp; custom Shopify Function for frame pricing</li>
+          <li>Implemented room visualizer — drag a to-scale painting onto an uploaded room photo</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">React</span><span class="exp-tag">Three.js</span><span class="exp-tag">GraphQL</span><span class="exp-tag">Shopify</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header fade-up">
+    <span class="section-num">03</span>
+    <h2>Projects</h2>
+  </div>
+
+  <div class="projects-grid">
+
+    <!-- NavCanAnalyzer -->
+    <div class="project-card fade-up">
+      <div class="project-badge badge-backend">Backend · Algorithms</div>
+      <div class="project-title">NavCan Analyzer</div>
+      <div class="project-img-placeholder">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="rgba(232,213,163,0.3)" stroke-width="1.5" stroke-linecap="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
+        <span>[ <img
+        src="Assets\NavCanAnalyzer.png"
+        class="poster-img"
+        alt="Conference poster"
+        style="background:var(--bg3);min-height:200px;display:flex;align-items:center;justify-content:left"
+    > ]</span>
+        <span style="font-size:9px;color:var(--text-dim);">Replace placeholder with tool image</span>
+      </div>
+      <br>
+      <p class="project-desc">Nav Canada flight schedule analyser — extracts flight paths, detects conflicts and hotspots, displays statistical insights, and applies a greedy algorithm to compute efficient alternative paths devoid of conflicts.</p>
+      <div class="project-stack">
+        <span class="stack-tag">Python</span><span class="stack-tag">Greedy Algorithm</span><span class="stack-tag">Data Viz</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/Vishal-Bhat-1/NavCanAnalyser" target="_blank" class="project-link project-link-primary">GitHub ↗</a>
+      </div>
+    </div>
+
+    <!-- Wordle -->
+    <div class="project-card fade-up">
+      <div class="project-badge badge-game">Game · Web</div>
+      <div class="project-title">Wordle Clone</div>
+      <img
+        src="data:image/png;base64,PLACEHOLDER"
+        onerror="this.style.display='none'"
+        class="project-img"
+        alt="Wordle screenshot"
+        style="display:none"
+      >
+      <!-- Wordle visual recreation -->
+      <div style="background:#111;border-radius:4px;padding:1rem;margin-bottom:1.25rem;border:1px solid var(--border);">
+        <div style="display:flex;gap:4px;margin-bottom:4px;justify-content:center">
+          <div style="width:32px;height:32px;background:#538d4e;border-radius:2px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;font-size:13px;color:#fff">C</div>
+          <div style="width:32px;height:32px;background:#333;border-radius:2px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;font-size:13px;color:#fff">O</div>
+          <div style="width:32px;height:32px;background:#333;border-radius:2px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;font-size:13px;color:#fff">L</div>
+          <div style="width:32px;height:32px;background:#333;border-radius:2px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;font-size:13px;color:#fff">O</div>
+          <div style="width:32px;height:32px;background:#333;border-radius:2px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;font-size:13px;color:#fff">R</div>
+        </div>
+        <div style="display:flex;gap:4px;margin-bottom:4px;justify-content:center">
+          <div style="width:32px;height:32px;background:#538d4e;border-radius:2px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;font-size:13px;color:#fff">C</div>
+          <div style="width:32px;height:32px;background:#333;border-radius:2px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;font-size:13px;color:#fff">L</div>
+          <div style="width:32px;height:32px;background:#538d4e;border-radius:2px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;font-size:13px;color:#fff">E</div>
+          <div style="width:32px;height:32px;background:#538d4e;border-radius:2px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;font-size:13px;color:#fff">A</div>
+          <div style="width:32px;height:32px;background:#333;border-radius:2px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;font-size:13px;color:#fff">R</div>
+        </div>
+        <div style="display:flex;gap:4px;justify-content:center">
+          <div style="width:32px;height:32px;background:#538d4e;border-radius:2px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;font-size:13px;color:#fff">C</div>
+          <div style="width:32px;height:32px;background:#538d4e;border-radius:2px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;font-size:13px;color:#fff">H</div>
+          <div style="width:32px;height:32px;background:#538d4e;border-radius:2px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;font-size:13px;color:#fff">E</div>
+          <div style="width:32px;height:32px;background:#538d4e;border-radius:2px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;font-size:13px;color:#fff">A</div>
+          <div style="width:32px;height:32px;background:#538d4e;border-radius:2px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;font-size:13px;color:#fff">T</div>
+        </div>
+      </div>
+      <p class="project-desc">Full-featured Wordle clone built with a partner. Includes animated flip tiles, keyboard tracking, win/loss detection, and congratulations dialogs — solved in 4 guesses.</p>
+      <div class="project-stack">
+        <span class="stack-tag">JavaScript</span><span class="stack-tag">HTML/CSS</span><span class="stack-tag">Node.js</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/Vishal-Bhat-1/Wordle" target="_blank" class="project-link project-link-primary">GitHub ↗</a>
+      </div>
+    </div>
+
+    <!-- GalilArt -->
+    <div class="project-card fade-up">
+      <div class="project-badge badge-fullstack">Full-Stack · 3D</div>
+      <div class="project-title">GalilArt — 3D Gallery</div>
+      <div class="project-img-placeholder">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="rgba(74,222,128,0.3)" stroke-width="1.5" stroke-linecap="round">
+          <rect x="3" y="3" width="18" height="18" rx="2"/>
+          <path d="M3 9h18M9 21V9"/>
+        </svg>
+        <span><img
+        src="Assets\ArtExhibit.png"
+        class="poster-img"
+        alt="Conference poster"
+        style="background:var(--bg3);min-height:200px;display:flex;align-items:center;justify-content:left"
+    ></span>
+      </div>
+      <br>
+      <p class="project-desc">Immersive Shopify e-commerce platform with a real-time 3D castle showroom. First-person WebGL navigation, procedural stone textures, 72+ paintings across 3 wings, dynamic chandeliers, and a room visualizer.</p>
+      <div class="project-stack">
+        <span class="stack-tag">React</span><span class="stack-tag">Three.js</span><span class="stack-tag">WebGL</span><span class="stack-tag">GraphQL</span><span class="stack-tag">Shopify</span>
+      </div>
+      <div class="project-links">
+        <a href="#" class="project-link project-link-primary">Live ↗</a>
+      </div>
+    </div>
+
+    <!-- Placeholder for more projects
+    <div class="project-card fade-up" style="border:1px dashed var(--border);background:transparent;align-items:center;justify-content:center;min-height:280px;">
+      <div style="text-align:center;">
+        <div style="font-size:2rem;margin-bottom:0.75rem;opacity:0.3;">+</div>
+        <p style="font-family:var(--mono);font-size:11px;color:var(--text-dim);letter-spacing:0.08em;">More projects</p>
+        <p style="font-family:var(--mono);font-size:10px;color:var(--text-dim);margin-top:0.25rem;">[ Check out my GitHub to view more!]</p>
+        <a href="https://github.com/Vishal-Bhat-1" target="_blank" style="margin-top:1rem;display:inline-block;font-family:var(--mono);font-size:11px;color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(196,169,125,0.3);padding-bottom:1px;">github.com/Vishal-Bhat-1 ↗</a>
+      </div>
+    </div>  -->
+
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="section-header fade-up">
+    <span class="section-num">04</span>
+    <h2>Research</h2>
+  </div>
+
+  <div class="research-card fade-up">
+    <div class="research-body">
+      <div class="research-conf">Canadian AI 2026 · PMLR 318</div>
+      <h3 class="research-title">Beyond Information Sufficiency: Observation-Action Space Alignment in Robotic RL</h3>
+      <p class="research-authors">Vishal Bhat · Zahra Suleymanova · Colin Bellinger<br>University of Ottawa &amp; Vector Institute for AI</p>
+      <p class="research-abstract">
+        Classical theory says observations should be informationally sufficient — but we show sufficiency alone doesn't guarantee learnability or sim-to-real transfer. Two 9D observation spaces with equivalent information content differ by over 60 percentage points in success under Cartesian velocity control.
+      </p>
+
+      <div class="research-metrics">
+        <div class="r-metric">
+          <span class="r-metric-num">60+</span>
+          <span class="r-metric-label">% pts gap</span>
+        </div>
+        <div class="r-metric">
+          <span class="r-metric-num">10/10</span>
+          <span class="r-metric-label">Robot transfer</span>
+        </div>
+        <div class="r-metric">
+          <span class="r-metric-num">2.2cm</span>
+          <span class="r-metric-label">Final error</span>
+        </div>
+      </div>
+
+      <div class="project-links">
+        <a href="https://github.com/Vishal-Bhat-1" target="_blank" class="project-link project-link-primary">Paper ↗</a>
+        <a href="https://www.youtube.com/@infiniteloop9602/videos" target="_blank" class="project-link">Robot demo ↗</a>
+        
+      </div>
+      <img
+        src="Assets\PhysicalRobot.png"
+        class="poster-img"
+        alt="Conference poster"
+        style="background:var(--bg3);min-height:200px;display:flex;align-items:center;justify-content:center"
+    > 
+    </div>
+     
+    <div class="research-poster">
+      <div class="poster-label">Conference Poster</div>
+      <img
+        src="Assets\Poster.jpg"
+        class="poster-img"
+        alt="Conference poster"
+        style="background:var(--bg3);min-height:300px;display:flex;align-items:center;justify-content:center"
+      >
+      <!-- tyle the poster area  -->
+      <div style="background:var(--bg3);border-radius:4px;border:1px solid var(--border);padding:1.5rem;flex:1;display:flex;flex-direction:column;gap:0.75rem;min-height:650px;">
+        <div style="background:#1a1a0e;border:1px solid rgba(232,213,163,0.2);border-radius:3px;padding:0.5rem;text-align:center;">
+          <div style="font-family:var(--mono);font-size:9px;color:var(--accent2);letter-spacing:0.1em;text-transform:uppercase;">Observation–Action Space Alignment in Robotic RL</div>
+        </div>
+        <img
+        src="Assets\System.png"
+        class="poster-img"
+        alt="Conference poster"
+        style="background:var(--bg3);min-height:300px;display:flex;align-items:center;justify-content:center"
+        >  
+      
+    </div>
+        </div>
+        <div style="font-family:var(--mono);font-size:8px;color:var(--text-dim);text-align:center;letter-spacing:0.06em">University of Ottawa · Vector Institute · CanAI 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-left fade-up">
+    <h2>Let's build<br><em>something.</em></h2>
+    <p>I'm actively looking for full-time software engineering roles (graduating April 2026). Open to anything from systems to ML to full-stack — especially roles where I can bridge research and production.</p>
+
+    <div class="contact-links">
+      <a href="mailto:vbhat033@uottawa.ca" class="contact-link-item">
+        <div>
+          <div class="contact-link-label">Email</div>
+          <div>vbhat033@uottawa.ca</div>
+        </div>
+        <span style="color:var(--text-dim)">↗</span>
+      </a>
+      <a href="tel:+14377994847" class="contact-link-item">
+        <div>
+          <div class="contact-link-label">Phone</div>
+          <div>437-799-4847</div>
+        </div>
+        <span style="color:var(--text-dim)">↗</span>
+      </a>
+      <a href="https://linkedin.com/in/-vishal-bhat-cs" target="_blank" class="contact-link-item">
+        <div>
+          <div class="contact-link-label">LinkedIn</div>
+          <div>linkedin.com/in/-vishal-bhat-cs</div>
+        </div>
+        <span style="color:var(--text-dim)">↗</span>
+      </a>
+      <a href="https://github.com/Vishal-Bhat-1" target="_blank" class="contact-link-item">
+        <div>
+          <div class="contact-link-label">GitHub</div>
+          <div>github.com/Vishal-Bhat-1</div>
+        </div>
+        <span style="color:var(--text-dim)">↗</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="contact-right fade-up">
+    <div class="edu-card">
+      <div class="edu-deg">B.Sc. Honours Computer Science</div>
+      <div class="edu-school">University of Ottawa · Sep 2021 – Apr 2026</div>
+      <div class="edu-detail">
+        Dean's Honour List · $4,550 in scholarships<br>
+        Data Structures · AI/ML · Databases · Networking<br>
+        SWE · OOP · QA · Computer Architecture
+      </div>
+    </div>
+
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:6px;padding:2rem;">
+      <div style="font-family:var(--mono);font-size:10px;color:var(--text-dim);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:1rem">Currently</div>
+      <div style="display:flex;flex-direction:column;gap:0.75rem">
+        <div style="display:flex;align-items:flex-start;gap:0.75rem">
+          <div style="width:6px;height:6px;background:var(--green);border-radius:50%;margin-top:6px;flex-shrink:0"></div>
+          <div style="font-size:13px;color:var(--text-muted)">First author, published paper at Canadian AI 2026</div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:0.75rem">
+          <div style="width:6px;height:6px;background:var(--green);border-radius:50%;margin-top:6px;flex-shrink:0"></div>
+          <div style="font-size:13px;color:var(--text-muted)">Freelancing on GalilArt 3D Shopify platform</div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:0.75rem">
+          <div style="width:6px;height:6px;background:var(--accent);border-radius:50%;margin-top:6px;flex-shrink:0"></div>
+          <div style="font-size:13px;color:var(--text-muted)">Seeking full-time SWE roles · graduating Apr 2026</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Vishal Bhat</p>
+  <p>Built with vanilla HTML/CSS/JS · Hosted on GitHub Pages</p>
+  <p style="color:var(--accent2)">vbhat033@uottawa.ca</p>
+</footer>
+
+<script>
+  // Cursor
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX - 3 + 'px';
+    cursor.style.top = e.clientY - 3 + 'px';
+  });
+
+  // Fade-up on scroll
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

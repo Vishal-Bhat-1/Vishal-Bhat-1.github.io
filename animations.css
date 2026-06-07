@@ -1,0 +1,62 @@
+/* ============================================
+   ANIMATIONS & TRANSITIONS
+   ============================================ */
+
+/* Scroll-triggered fade-up — class toggled by animations.js */
+.fade-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger delay helpers */
+.fade-up:nth-child(2) { transition-delay: 80ms;  }
+.fade-up:nth-child(3) { transition-delay: 160ms; }
+.fade-up:nth-child(4) { transition-delay: 240ms; }
+
+/* Page-load hero entrance */
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-tag   { animation: slideDown 0.5s ease 0.1s both; }
+.hero-name  { animation: slideDown 0.5s ease 0.2s both; }
+.hero-title { animation: slideDown 0.5s ease 0.35s both; }
+.hero-desc  { animation: slideDown 0.5s ease 0.45s both; }
+.hero-actions { animation: slideDown 0.5s ease 0.55s both; }
+
+/* Count-up (applied via JS) */
+@keyframes countUp {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.stat-num.counting {
+  animation: countUp 0.3s ease;
+}
+
+/* Hover lift for cards */
+.project-card,
+.exp-item,
+.contact-link-item {
+  will-change: background;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .fade-up {
+    opacity: 1;
+    transform: none;
+  }
+}
